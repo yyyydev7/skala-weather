@@ -1,0 +1,212 @@
+/* color palette from <https://github.com/vuejs/theme> */
+:root {
+  --vt-c-white: #ffffff;
+  --vt-c-white-soft: #f8f8f8;
+  --vt-c-white-mute: #f2f2f2;
+
+  --vt-c-black: #181818;
+  --vt-c-black-soft: #222222;
+  --vt-c-black-mute: #282828;
+
+  --vt-c-indigo: #2c3e50;
+
+  --vt-c-divider-light-1: rgba(60, 60, 60, 0.29);
+  --vt-c-divider-light-2: rgba(60, 60, 60, 0.12);
+  --vt-c-divider-dark-1: rgba(84, 84, 84, 0.65);
+  --vt-c-divider-dark-2: rgba(84, 84, 84, 0.48);
+
+  --vt-c-text-light-1: var(--vt-c-indigo);
+  --vt-c-text-light-2: rgba(60, 60, 60, 0.66);
+  --vt-c-text-dark-1: var(--vt-c-white);
+  --vt-c-text-dark-2: rgba(235, 235, 235, 0.64);
+}
+
+/* semantic color variables for this project */
+:root {
+  --color-background: var(--vt-c-white);
+  --color-background-soft: var(--vt-c-white-soft);
+  --color-background-mute: var(--vt-c-white-mute);
+
+  --color-border: var(--vt-c-divider-light-2);
+  --color-border-hover: var(--vt-c-divider-light-1);
+
+  --color-heading: var(--vt-c-text-light-1);
+  --color-text: var(--vt-c-text-light-1);
+
+  --section-gap: 160px;
+
+  /* --- 대시보드 컴포넌트 공용 토큰 (라이트) --- */
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8f9fb;
+  --color-surface-hover: #e9edf3;
+  --color-card-border: #e5e9f0;
+  --color-input-border: #d5dbe3;
+
+  --color-text-strong: #2c3e50;
+  --color-text-secondary: #5a6472;
+  --color-text-muted: #8492a6;
+  --color-icon-muted: #b0b8c4;
+
+  --color-accent: #4a90e2;
+  --color-accent-hover: #3d7fcb;
+  --color-accent-soft: #eaf4ff;
+  --color-favorite: #f5a623;
+
+  --color-success: #3fa564;
+  --color-success-hover: #348d54;
+  --color-success-bg: #eef8f1;
+  --color-success-text: #3f8f5f;
+
+  --color-warning: #e0a13a;
+  --color-warning-bg: #fdf6ea;
+
+  --color-danger: #e05a5a;
+  --color-danger-hover: #c94848;
+  --color-danger-bg: #fdecea;
+  --color-danger-border: #f3c6bd;
+  --color-danger-text: #b3401f;
+
+  --color-disabled-bg: #b7c6da;
+  --color-highlight-bg: #fff3d6;
+
+  --shadow-card: 0 4px 16px rgba(30, 41, 59, 0.06);
+  --shadow-card-hover: 0 8px 20px rgba(30, 41, 59, 0.08);
+  --shadow-selected-ring: 0 0 0 3px rgba(74, 144, 226, 0.18);
+}
+
+/* 시스템이 다크 모드를 선호하고, 사용자가 수동으로 '라이트'를 고르지 않았을 때 적용 */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --color-background: var(--vt-c-black);
+    --color-background-soft: var(--vt-c-black-soft);
+    --color-background-mute: var(--vt-c-black-mute);
+
+    --color-border: var(--vt-c-divider-dark-2);
+    --color-border-hover: var(--vt-c-divider-dark-1);
+
+    --color-heading: var(--vt-c-text-dark-1);
+    --color-text: var(--vt-c-text-dark-2);
+
+    --color-surface: #1c2128;
+    --color-surface-muted: #262c36;
+    --color-surface-hover: #2f3642;
+    --color-card-border: #333c4a;
+    --color-input-border: #3a4453;
+
+    --color-text-strong: #e8edf4;
+    --color-text-secondary: #b7c1cf;
+    --color-text-muted: #8b96a8;
+    --color-icon-muted: #6b7686;
+
+    --color-accent: #5b9fe8;
+    --color-accent-hover: #78b0ee;
+    --color-accent-soft: #1e2a3d;
+    --color-favorite: #f5b84a;
+
+    --color-success: #4cbf7d;
+    --color-success-hover: #5fd090;
+    --color-success-bg: #17301f;
+    --color-success-text: #7fd7a3;
+
+    --color-warning: #e6b25c;
+    --color-warning-bg: #332a12;
+
+    --color-danger: #e77474;
+    --color-danger-hover: #ee8a8a;
+    --color-danger-bg: #3a1c1c;
+    --color-danger-border: #5c2e2e;
+    --color-danger-text: #f0a3a3;
+
+    --color-disabled-bg: #3a4453;
+    --color-highlight-bg: #3a331a;
+
+    --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.32);
+    --shadow-card-hover: 0 8px 20px rgba(0, 0, 0, 0.4);
+    --shadow-selected-ring: 0 0 0 3px rgba(91, 159, 232, 0.32);
+  }
+}
+
+/* 사용자가 헤더의 다크 모드 토글로 명시적으로 고른 값. 시스템 설정보다 항상 우선한다. */
+:root[data-theme='dark'] {
+  --color-background: var(--vt-c-black);
+  --color-background-soft: var(--vt-c-black-soft);
+  --color-background-mute: var(--vt-c-black-mute);
+
+  --color-border: var(--vt-c-divider-dark-2);
+  --color-border-hover: var(--vt-c-divider-dark-1);
+
+  --color-heading: var(--vt-c-text-dark-1);
+  --color-text: var(--vt-c-text-dark-2);
+
+  --color-surface: #1c2128;
+  --color-surface-muted: #262c36;
+  --color-surface-hover: #2f3642;
+  --color-card-border: #333c4a;
+  --color-input-border: #3a4453;
+
+  --color-text-strong: #e8edf4;
+  --color-text-secondary: #b7c1cf;
+  --color-text-muted: #8b96a8;
+  --color-icon-muted: #6b7686;
+
+  --color-accent: #5b9fe8;
+  --color-accent-hover: #78b0ee;
+  --color-accent-soft: #1e2a3d;
+  --color-favorite: #f5b84a;
+
+  --color-success: #4cbf7d;
+  --color-success-hover: #5fd090;
+  --color-success-bg: #17301f;
+  --color-success-text: #7fd7a3;
+
+  --color-warning: #e6b25c;
+  --color-warning-bg: #332a12;
+
+  --color-danger: #e77474;
+  --color-danger-hover: #ee8a8a;
+  --color-danger-bg: #3a1c1c;
+  --color-danger-border: #5c2e2e;
+  --color-danger-text: #f0a3a3;
+
+  --color-disabled-bg: #3a4453;
+  --color-highlight-bg: #3a331a;
+
+  --shadow-card: 0 4px 16px rgba(0, 0, 0, 0.32);
+  --shadow-card-hover: 0 8px 20px rgba(0, 0, 0, 0.4);
+  --shadow-selected-ring: 0 0 0 3px rgba(91, 159, 232, 0.32);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  font-weight: normal;
+}
+
+body {
+  min-height: 100vh;
+  color: var(--color-text);
+  background: var(--color-background);
+  transition:
+    color 0.5s,
+    background-color 0.5s;
+  line-height: 1.6;
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    Oxygen,
+    Ubuntu,
+    Cantarell,
+    'Fira Sans',
+    'Droid Sans',
+    'Helvetica Neue',
+    sans-serif;
+  font-size: 15px;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

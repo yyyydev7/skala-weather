@@ -1,0 +1,82 @@
+/*
+ * 날씨 상태별 카드 테마.
+ * weatherApi.js의 conditionTheme(clear/clouds/rain/storm/snow/mist)에 대응하는 CSS 변수 세트를 정의한다.
+ * --theme-icon-bg / --theme-accent는 라이트·다크에서 공통으로 쓸 만큼 채도가 있어 그대로 두고,
+ * --theme-wash(카드 상단을 살짝 물들이는 은은한 배경)만 다크 모드에서 더 옅게 조정한다.
+ */
+
+.weather-theme--clear {
+  --theme-icon-bg: linear-gradient(135deg, #ffd166 0%, #ffb84d 100%);
+  --theme-accent: #e8a53d;
+  --theme-wash: linear-gradient(160deg, #fff3d6 0%, rgba(255, 243, 214, 0) 70%);
+}
+
+.weather-theme--clouds {
+  --theme-icon-bg: linear-gradient(135deg, #c9d6e3 0%, #9fb3c8 100%);
+  --theme-accent: #7e93a8;
+  --theme-wash: linear-gradient(160deg, #eef2f7 0%, rgba(238, 242, 247, 0) 70%);
+}
+
+.weather-theme--rain {
+  --theme-icon-bg: linear-gradient(135deg, #6ba8e0 0%, #3d7fcb 100%);
+  --theme-accent: #4a90e2;
+  --theme-wash: linear-gradient(160deg, #e3edfb 0%, rgba(227, 237, 251, 0) 70%);
+}
+
+.weather-theme--storm {
+  --theme-icon-bg: linear-gradient(135deg, #8a7fc7 0%, #5c4f9e 100%);
+  --theme-accent: #6f5fb0;
+  --theme-wash: linear-gradient(160deg, #e6e1f5 0%, rgba(230, 225, 245, 0) 70%);
+}
+
+.weather-theme--snow {
+  --theme-icon-bg: linear-gradient(135deg, #bfe3f2 0%, #8fc7e0 100%);
+  --theme-accent: #5fa8c9;
+  --theme-wash: linear-gradient(160deg, #eef7fb 0%, rgba(238, 247, 251, 0) 70%);
+}
+
+.weather-theme--mist {
+  --theme-icon-bg: linear-gradient(135deg, #b9c2cc 0%, #8f9aa6 100%);
+  --theme-accent: #8391a0;
+  --theme-wash: linear-gradient(160deg, #eef0f2 0%, rgba(238, 240, 242, 0) 70%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .weather-theme--clear {
+    --theme-wash: linear-gradient(160deg, rgba(255, 209, 102, 0.16) 0%, rgba(255, 209, 102, 0) 70%);
+  }
+  :root:not([data-theme='light']) .weather-theme--clouds {
+    --theme-wash: linear-gradient(160deg, rgba(159, 179, 200, 0.14) 0%, rgba(159, 179, 200, 0) 70%);
+  }
+  :root:not([data-theme='light']) .weather-theme--rain {
+    --theme-wash: linear-gradient(160deg, rgba(74, 144, 226, 0.18) 0%, rgba(74, 144, 226, 0) 70%);
+  }
+  :root:not([data-theme='light']) .weather-theme--storm {
+    --theme-wash: linear-gradient(160deg, rgba(111, 95, 176, 0.2) 0%, rgba(111, 95, 176, 0) 70%);
+  }
+  :root:not([data-theme='light']) .weather-theme--snow {
+    --theme-wash: linear-gradient(160deg, rgba(143, 199, 224, 0.16) 0%, rgba(143, 199, 224, 0) 70%);
+  }
+  :root:not([data-theme='light']) .weather-theme--mist {
+    --theme-wash: linear-gradient(160deg, rgba(147, 160, 171, 0.14) 0%, rgba(147, 160, 171, 0) 70%);
+  }
+}
+
+:root[data-theme='dark'] .weather-theme--clear {
+  --theme-wash: linear-gradient(160deg, rgba(255, 209, 102, 0.16) 0%, rgba(255, 209, 102, 0) 70%);
+}
+:root[data-theme='dark'] .weather-theme--clouds {
+  --theme-wash: linear-gradient(160deg, rgba(159, 179, 200, 0.14) 0%, rgba(159, 179, 200, 0) 70%);
+}
+:root[data-theme='dark'] .weather-theme--rain {
+  --theme-wash: linear-gradient(160deg, rgba(74, 144, 226, 0.18) 0%, rgba(74, 144, 226, 0) 70%);
+}
+:root[data-theme='dark'] .weather-theme--storm {
+  --theme-wash: linear-gradient(160deg, rgba(111, 95, 176, 0.2) 0%, rgba(111, 95, 176, 0) 70%);
+}
+:root[data-theme='dark'] .weather-theme--snow {
+  --theme-wash: linear-gradient(160deg, rgba(143, 199, 224, 0.16) 0%, rgba(143, 199, 224, 0) 70%);
+}
+:root[data-theme='dark'] .weather-theme--mist {
+  --theme-wash: linear-gradient(160deg, rgba(147, 160, 171, 0.14) 0%, rgba(147, 160, 171, 0) 70%);
+}
